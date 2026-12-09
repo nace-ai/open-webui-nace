@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+.env
+.env.*
+# Internal files: kept locally, never published (public-repo pattern).
+AGENTS.md
+CLAUDE.md
+internal/
+measurements/raw/
