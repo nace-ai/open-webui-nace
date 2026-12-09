@@ -1,0 +1,31 @@
+# Open WebUI v0.14.0 with NDI Parse as its document extraction engine.
+# Put NACE_API_KEY and ADAPTER_API_KEY in a .env file next to this one.
+services:
+  open-webui-nace:
+    image: ghcr.io/nace-ai/open-webui-nace:0.1.0
+    environment:
+      NACE_API_KEY: ${NACE_API_KEY}
+      ADAPTER_API_KEY: ${ADAPTER_API_KEY}
+      # NACE_PARSE_MODE: low
+      # NACE_WORKSPACE_ID: ""   # required on a zero-retention account
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.0
+    ports:
+      - "3000:8080"
+    environment:
+      CONTENT_EXTRACTION_ENGINE: external
+      EXTERNAL_DOCUMENT_LOADER_URL: http://open-webui-nace:8000
+      # Without this key Open WebUI silently uses its built-in loaders.
+      EXTERNAL_DOCUMENT_LOADER_API_KEY: ${ADAPTER_API_KEY}
+      # Cite pages for short files too (default 50000 puts them in the prompt whole).
+      RAG_FULL_TEXT_THRESHOLD: "0"
+    volumes:
+      - open-webui:/app/backend/data
+    depends_on:
+      - open-webui-nace
+    restart: unless-stopped
+
+volumes:
+  open-webui:

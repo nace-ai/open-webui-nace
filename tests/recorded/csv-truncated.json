@@ -1,0 +1,62 @@
+{
+ "job_id": "70c1c006-9b69-44b3-a41b-470aeb7059b7",
+ "kind": "parse",
+ "status": "succeeded",
+ "result": {
+  "result_type": "parse",
+  "file_name": "big.csv",
+  "lane": "spreadsheet",
+  "document": {
+   "page_count": 0,
+   "markdown": "## Sheet\n\n| id | name | city | amount | note |\n|---|---|---|---|---|\n| 0 | name0 | delta | 64896 | kilo india kilo kilo |\n| 1 | name1 | tango | 45261 | sierra quebec charlie foxtrot |\n| 2 | name2 | delta | 30035 | charlie golf mike bravo |\n| 3 | name3 | lima | 54212 | papa alpha oscar november |\n| 4 | name4 | lima | 49358 | bravo juliet tango mike |\n| 5 | name5 | alpha | 28479 | romeo romeo sierra quebec |\n| 6 | name6 | alpha | 99528 | delta alpha november bravo |\n| 7 | name7 | november | 78931 | papa tango oscar golf |\n| 8 | name8 | sierra | 17585 | romeo alpha tango golf |\n| 9 | name9 | lima | 50073 | delta golf alpha romeo |\n| 10 | name10 | romeo | 48159 | lima alpha echo papa |\n| 11 | name11 | india | 79903 | november sierra india bravo |\n| 12 | name12 | hotel | 38465 | india foxtrot hotel india |\n| 13 | name13 | juliet | 87868 | romeo echo kilo hotel |\n| 14 | name14 | november | 97110 | sierra juliet foxtrot romeo |\n| 15 | name15 | tango | 95154 | hotel alpha alpha foxtrot |\n| 16 | name16 | oscar | 86198 | alpha juliet november juliet |\n| 17 | name17 | november | 31586 | lima romeo juliet charlie |\n| 18 | name18 | mike | 35728 | golf sierra papa juliet |\n| 19 | name19 | oscar | 23299 | foxtrot charlie sierra golf |\n| 20 | name20 | bravo | 94190 | tango bravo foxtrot quebec |\n| 21 | name21 | juliet | 61886 | hotel charlie mike papa |\n| 22 | name22 | echo | 5027 | lima quebec hotel charlie |\n| 23 | name23 | papa | 72473 | november alpha sierra juliet |\n| 24 | name24 | hote",
+   "content_url": null,
+   "text": null,
+   "blocks": null,
+   "chunks": [
+    {
+     "id": "chk_1",
+     "content": "## Sheet\n\n| id | name | city | amount | note |\n|---|---|---|---|---|\n| 0 | name0 | delta | 64896 | kilo india kilo kilo |\n| 1 | name1 | tango | 45261 | sierra quebec charlie foxtrot |\n| 2 | name2 | delta | 30035 | charlie golf mike bravo |\n| 3 | name3 | lima | 54212 | papa alpha oscar november |\n| 4 | name4 | lima | 49358 | bravo juliet tango mike |\n| 5 | name5 | alpha | 28479 | romeo romeo sierra quebec |\n| 6 | name6 | alpha | 99528 | delta alpha november bravo |\n| 7 | name7 | november | 78931 | papa tango oscar golf |\n| 8 | name8 | sierra | 17585 | romeo alpha tango golf |\n| 9 | name9 | lima | 50073 | delta golf alpha romeo |\n| 10 | name10 | romeo | 48159 | lima alpha echo papa |\n| 11 | name11 | india | 79903 | november sierra india bravo |\n| 12 | name12 | hotel | 38465 | india foxtrot hotel india |\n| 13 | name13 | juliet | 87868 | romeo echo kilo hotel |\n| 14 | name14 | november | 97110 | sierra juliet foxtrot romeo |\n| 15 | name15 | tango | 95154 | hotel alpha alpha foxtrot |\n| 16 | name16 | oscar | 86198 | alpha juliet november juliet |\n| 17 | name17 | november | 31586 | lima romeo juliet charlie |\n| 18 | name18 | mike | 35728 | golf sierra papa juliet |\n| 19 | name19 | oscar | 23299 | foxtrot charlie sierra golf |\n| 20 | name20 | bravo | 94190 | tango bravo foxtrot quebec |\n| 21 | name21 | juliet | 61886 | hotel charlie mike papa |\n| 22 | name22 | echo | 5027 | lima quebec hotel charlie |\n| 23 | name23 | papa | 72473 | november alpha sierra juliet |\n| 24 | name24 | hote",
+     "location": {
+      "kind": "text_span",
+      "page": null,
+      "char_start": 0,
+      "char_end": 29098
+     }
+    }
+   ],
+   "ocr": null,
+   "spreadsheet": {
+    "sheets": [
+     {
+      "sheet_name": "Sheet",
+      "cell_map_url": "https://ndi.test/v1/documents/jobs/70c1c006-9b69-44b3-a41b-470aeb7059b7/spreadsheet-cell-maps/REDACTED",
+      "content_url": "https://ndi.test/v1/documents/jobs/70c1c006-9b69-44b3-a41b-470aeb7059b7/spreadsheet-content/REDACTED",
+      "rows_url": null,
+      "markdown_deferred": false,
+      "source_sha256": null,
+      "row_count": null,
+      "column_count": null
+     }
+    ]
+   }
+  },
+  "ocr_applied": false,
+  "units": 301,
+  "converted_pdf_url": null,
+  "transcript_url": null,
+  "transcript": null,
+  "disclosures": [
+   {
+    "code": "content_truncated",
+    "target": "spreadsheet_region",
+    "unit": "characters",
+    "original_size": 1924029,
+    "retained_size": 29089
+   }
+  ]
+ },
+ "units": 301,
+ "created_at": "2026-12-09T23:31:34.337342Z",
+ "finished_at": "2026-12-09T23:31:38.359185Z",
+ "_note": "Recorded 2026-12-09 on a 1.56 MB CSV; previews cut to 1,500 chars here. Live: preview 29,098 chars, original 1,924,029."
+}
