@@ -1,6 +1,6 @@
 """NDI client: credentials, uploads and job lifecycles.
 
-Ported from langchain-nace (`langchain_nace/_ndi.py`, nace-ai/langchain-nace@1f3ba1a).
+Ported from langchain-nace 0.2.1 (`langchain_nace/_ndi.py`, nace-ai/langchain-nace@cf0ca79).
 The job, poll and download logic is unchanged. The differences: `source()` uploads the
 request's bytes instead of reading a path or passing a URL, uploads go under
 `open-webui-nace/`, and the client name, endpoint checks and User-Agent hook come from
@@ -249,13 +249,15 @@ class NdiClient:
             if keep_on_job_pending and _is_job_pending(error):
                 # The pending job and its documented replay need the uploaded file:
                 # keep it, and tell the user where it is and how to delete it.
+                delete_call = (
+                    "documents.delete_file" if workspace_id is None else "workspaces.files.delete"
+                )
                 kept = (
                     f"The uploaded NDI file was kept (workspace {uploaded.workspace_id}, "
                     f"file {uploaded.file_id}): a 503 job_pending may still run, and "
                     f"replaying it with idempotency key {error.idempotency_key} needs "
                     "the file. Delete it with nace_sdk once you are done retrying: "
-                    f"client.documents.delete_file({uploaded.workspace_id!r}, "
-                    f"{uploaded.file_id!r})."
+                    f"client.{delete_call}({uploaded.workspace_id!r}, {uploaded.file_id!r})."
                 )
                 error.args = (f"{error}\n{kept}",)
                 keep_file = True
