@@ -1,0 +1,73 @@
+{
+ "job_id": "f7b395d1-94e9-4919-ad04-34e4fe6570c4",
+ "kind": "parse",
+ "status": "succeeded",
+ "result": {
+  "result_type": "parse",
+  "file_name": "company.xlsx",
+  "lane": "spreadsheet",
+  "document": {
+   "page_count": 0,
+   "markdown": "## Q1 Sales\n\n| Region | Revenue (USD) |\n|---|---|\n| North | 120,400 |\n| South | 98,150 |\n| West | 143,900 |\n\n\n## Staff\n\n| Name | Role | Office |\n|---|---|---|\n| Talia Brenner | Controller | Lisbon |\n| Omar Feld | Analyst | Denver |\n\n\n## Inventory\n\n| SKU | Item | Units |\n|---|---|---|\n| ZX-881 | Copper valve | 412 |\n| ZX-902 | Steel flange | 77 |\n",
+   "content_url": null,
+   "text": null,
+   "blocks": null,
+   "chunks": [
+    {
+     "id": "chk_1",
+     "content": "## Q1 Sales\n\n| Region | Revenue (USD) |\n|---|---|\n| North | 120,400 |\n| South | 98,150 |\n| West | 143,900 |\n\n\n## Staff\n\n| Name | Role | Office |\n|---|---|---|\n| Talia Brenner | Controller | Lisbon |\n| Omar Feld | Analyst | Denver |\n\n\n## Inventory\n\n| SKU | Item | Units |\n|---|---|---|\n| ZX-881 | Copper valve | 412 |\n| ZX-902 | Steel flange | 77 |",
+     "location": {
+      "kind": "text_span",
+      "page": null,
+      "char_start": 0,
+      "char_end": 347
+     }
+    }
+   ],
+   "ocr": null,
+   "spreadsheet": {
+    "sheets": [
+     {
+      "sheet_name": "Q1 Sales",
+      "cell_map_url": "https://ndi.test/v1/documents/jobs/f7b395d1-94e9-4919-ad04-34e4fe6570c4/spreadsheet-cell-maps/REDACTED",
+      "content_url": null,
+      "rows_url": null,
+      "markdown_deferred": false,
+      "source_sha256": null,
+      "row_count": null,
+      "column_count": null
+     },
+     {
+      "sheet_name": "Staff",
+      "cell_map_url": "https://ndi.test/v1/documents/jobs/f7b395d1-94e9-4919-ad04-34e4fe6570c4/spreadsheet-cell-maps/REDACTED",
+      "content_url": null,
+      "rows_url": null,
+      "markdown_deferred": false,
+      "source_sha256": null,
+      "row_count": null,
+      "column_count": null
+     },
+     {
+      "sheet_name": "Inventory",
+      "cell_map_url": "https://ndi.test/v1/documents/jobs/f7b395d1-94e9-4919-ad04-34e4fe6570c4/spreadsheet-cell-maps/REDACTED",
+      "content_url": null,
+      "rows_url": null,
+      "markdown_deferred": false,
+      "source_sha256": null,
+      "row_count": null,
+      "column_count": null
+     }
+    ]
+   }
+  },
+  "ocr_applied": false,
+  "units": 3,
+  "converted_pdf_url": null,
+  "transcript_url": null,
+  "transcript": null,
+  "disclosures": []
+ },
+ "units": 3,
+ "created_at": "2026-12-09T23:30:11.300221Z",
+ "finished_at": "2026-12-09T23:30:14.041812Z"
+}

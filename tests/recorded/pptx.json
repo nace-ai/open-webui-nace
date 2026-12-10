@@ -1,0 +1,66 @@
+{
+ "job_id": "e3515b78-3ad7-4a46-b136-d3b9d3b15cb7",
+ "kind": "parse",
+ "status": "succeeded",
+ "result": {
+  "result_type": "parse",
+  "file_name": "kestrel.pptx",
+  "lane": "presentation",
+  "document": {
+   "page_count": 4,
+   "markdown": "--- Page 1 ---\n## Project Kestrel Kickoff\n\n* Launch review for the Kestrel sensor line\n\n--- Page 2 ---\n## Budget\n\n* Approved budget: EUR 2.3 million\n* Contingency: 8 percent\n\n--- Page 3 ---\n## Timeline\n\n* Pilot starts 9 June 2026 in Rotterdam\n* General release: Q4 2026\n\n--- Page 4 ---\n## Risks\n\n* Top risk: lithium supply from a single vendor (Norvale Cells)",
+   "content_url": null,
+   "text": null,
+   "blocks": null,
+   "chunks": [
+    {
+     "id": "chk_1",
+     "content": "## Project Kestrel Kickoff\n\n* Launch review for the Kestrel sensor line",
+     "location": {
+      "kind": "page_region",
+      "page": 1,
+      "polygons": []
+     }
+    },
+    {
+     "id": "chk_2",
+     "content": "## Budget\n\n* Approved budget: EUR 2.3 million\n* Contingency: 8 percent",
+     "location": {
+      "kind": "page_region",
+      "page": 2,
+      "polygons": []
+     }
+    },
+    {
+     "id": "chk_3",
+     "content": "## Timeline\n\n* Pilot starts 9 June 2026 in Rotterdam\n* General release: Q4 2026",
+     "location": {
+      "kind": "page_region",
+      "page": 3,
+      "polygons": []
+     }
+    },
+    {
+     "id": "chk_4",
+     "content": "## Risks\n\n* Top risk: lithium supply from a single vendor (Norvale Cells)",
+     "location": {
+      "kind": "page_region",
+      "page": 4,
+      "polygons": []
+     }
+    }
+   ],
+   "ocr": null,
+   "spreadsheet": null
+  },
+  "ocr_applied": false,
+  "units": 4,
+  "converted_pdf_url": "https://ndi.test/v1/documents/jobs/e3515b78-3ad7-4a46-b136-d3b9d3b15cb7/converted-pdf/REDACTED",
+  "transcript_url": null,
+  "transcript": null,
+  "disclosures": []
+ },
+ "units": 4,
+ "created_at": "2026-12-09T23:30:16.967357Z",
+ "finished_at": "2026-12-09T23:30:24.612128Z"
+}

@@ -1,0 +1,57 @@
+{
+ "job_id": "ce6523c0-8e0c-4e62-b5f8-668977f10ea5",
+ "kind": "parse",
+ "status": "succeeded",
+ "result": {
+  "result_type": "parse",
+  "file_name": "inspection-scanned.pdf",
+  "lane": "pdf",
+  "document": {
+   "page_count": 3,
+   "markdown": "--- Page 1 ---\n# Harbor Freight Logistics - Inspection Report\n\nPage 1: Summary\n\nVessel: MV Calloway Star\n\nInspection date: 14 March 2026\n\nOverall rating: Satisfactory\n\n--- Page 2 ---\nPage 2: Hull and Deck\nCorrosion found on the port side ballast tank.\nRepair cost estimate: USD 18,450.\nDeadline for repair: 30 April 2026.\n\n--- Page 3 ---\n# Page 3: Engine Room\n\nMain engine running hours: 41,206.\n\nChief engineer on duty: Imogen Vasquez.\n\nFuel leak detected at injector 4.",
+   "content_url": null,
+   "text": null,
+   "blocks": null,
+   "chunks": [
+    {
+     "id": "chk_1",
+     "content": "# Harbor Freight Logistics - Inspection Report\n\nPage 1: Summary\n\nVessel: MV Calloway Star\n\nInspection date: 14 March 2026\n\nOverall rating: Satisfactory",
+     "location": {
+      "kind": "page_region",
+      "page": 1,
+      "polygons": []
+     }
+    },
+    {
+     "id": "chk_2",
+     "content": "Page 2: Hull and Deck\nCorrosion found on the port side ballast tank.\nRepair cost estimate: USD 18,450.\nDeadline for repair: 30 April 2026.",
+     "location": {
+      "kind": "page_region",
+      "page": 2,
+      "polygons": []
+     }
+    },
+    {
+     "id": "chk_3",
+     "content": "# Page 3: Engine Room\n\nMain engine running hours: 41,206.\n\nChief engineer on duty: Imogen Vasquez.\n\nFuel leak detected at injector 4.",
+     "location": {
+      "kind": "page_region",
+      "page": 3,
+      "polygons": []
+     }
+    }
+   ],
+   "ocr": null,
+   "spreadsheet": null
+  },
+  "ocr_applied": true,
+  "units": 3,
+  "converted_pdf_url": null,
+  "transcript_url": null,
+  "transcript": null,
+  "disclosures": []
+ },
+ "units": 3,
+ "created_at": "2026-12-09T23:30:04.690261Z",
+ "finished_at": "2026-12-09T23:30:08.343547Z"
+}

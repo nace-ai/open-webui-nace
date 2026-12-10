@@ -1,0 +1,49 @@
+{
+ "job_id": "c0181510-4270-4bfd-bf7c-5cfdd9f72c4e",
+ "kind": "parse",
+ "status": "succeeded",
+ "result": {
+  "result_type": "parse",
+  "file_name": "big.md",
+  "lane": "markdown",
+  "document": {
+   "page_count": 1,
+   "markdown": "## Section 0\n\necho sierra charlie india delta papa oscar papa mike golf delta papa alpha mike november tango alpha oscar india hotel sierra delta kilo alpha alpha alpha romeo alpha mike golf november alpha quebec hotel oscar papa romeo hotel lima hotel hotel oscar juliet alpha november romeo delta foxtrot juliet delta kilo quebec november quebec golf juliet juliet sierra papa quebec mike sierra bravo papa hotel mike november foxtrot lima romeo lima charlie oscar quebec delta foxtrot quebec mike lima papa alpha papa bravo juliet tango sierra sierra mike foxtrot foxtrot. Marker S0P0.\n\nquebec hotel alpha golf romeo romeo hotel mike quebec lima sierra lima oscar india romeo tango alpha mike quebec echo quebec romeo golf november bravo papa lima sierra romeo golf quebec november papa lima november lima alpha romeo romeo tango tango kilo oscar tango alpha hotel foxtrot romeo sierra foxtrot charlie romeo india bravo charlie charlie alpha oscar alpha india hotel india delta tango foxtrot lima ",
+   "content_url": "https://ndi.test/v1/documents/jobs/c0181510-4270-4bfd-bf7c-5cfdd9f72c4e/document-content/REDACTED",
+   "text": null,
+   "blocks": null,
+   "chunks": [
+    {
+     "id": "chk_1",
+     "content": "## Section 0\n\necho sierra charlie india delta papa oscar papa mike golf delta papa alpha mike november tango alpha oscar india hotel sierra delta kilo alpha alpha alpha romeo alpha mike golf november alpha quebec hotel oscar papa romeo hotel lima hotel hotel oscar juliet alpha november romeo delta foxtrot juliet delta kilo quebec november quebec golf juliet juliet sierra papa quebec mike sierra bravo papa hotel mike november foxtrot lima romeo lima charlie oscar quebec delta foxtrot quebec mike lima papa alpha papa bravo juliet tango sierra sierra mike foxtrot foxtrot. Marker S0P0.\n\nquebec hotel alpha golf romeo romeo hotel mike quebec lima sierra lima oscar india romeo tango alpha mike quebec echo quebec romeo golf november bravo papa lima sierra romeo golf quebec november papa lima november lima alpha romeo romeo tango tango kilo oscar tango alpha hotel foxtrot romeo sierra foxtrot charlie romeo india bravo charlie charlie alpha oscar alpha india hotel india delta tango foxtrot lima juliet charlie foxtrot foxtrot india quebec foxtrot india juliet oscar kilo papa papa delta alpha juliet mike kilo november golf india delta india quebec. Marker S0P1.\n\ngolf tango november alpha hotel alpha mike echo bravo foxtrot oscar quebec november romeo hotel quebec oscar hotel quebec alpha mike sierra kilo november bravo juliet echo golf bravo juliet charlie charlie juliet juliet foxtrot november sierra india echo alpha romeo bravo sierra golf sierra oscar foxtrot tango quebec bravo mike golf lima delta golf sierra november sierra golf papa delta mike juliet quebec papa alpha kilo tango mike juliet alpha foxtrot golf kilo sierra echo kilo november golf india delta mike romeo lima romeo papa romeo hotel charlie bravo. Marker S0P2.\n\ncharlie echo foxtrot foxtrot romeo golf india kilo tango quebec india lima kilo kilo delta juliet hotel tango papa echo sierra romeo delta kilo bravo november charlie mike echo echo kilo delta tango sierra mike charlie sierra romeo hotel sierra charlie india lima juliet sierra romeo delta oscar india delta bravo juliet alpha tango alpha charlie november delta bravo golf hotel sierra november foxtrot delta oscar foxtrot hotel foxtrot delta november mike romeo juliet romeo india papa kilo delta golf kilo bravo alpha alpha juliet tango kilo oscar mike kilo. Marker S0P3.\n\nmike charlie charlie kilo tango oscar delta india golf tango romeo papa lima india foxtrot romeo golf juliet golf hotel lima charlie india charlie oscar charlie sierra kilo hotel mike juliet bravo kilo foxtrot kilo sierra juliet hotel kilo delta romeo tango sierra tango charlie hotel hotel alpha hotel mike charlie india romeo charlie charlie alpha alpha juliet lima papa papa echo delta quebec kilo charlie quebec foxtrot foxtrot echo echo kilo juliet delta quebec tango juliet echo golf echo romeo bravo kilo tango romeo golf foxtrot juliet november romeo. Marker S0P4.\n\nfoxtrot bravo hotel india charlie oscar november romeo india romeo oscar romeo oscar alpha mike kilo foxtrot india papa alpha november sierra alpha bravo lima sierra echo sierra echo echo india india mike sierra mike foxtrot tango charlie hotel papa alpha foxtrot quebec kilo quebec oscar hotel hotel kilo papa papa hotel november kilo romeo tango india hotel bravo charlie quebec lima foxtrot quebec golf juliet juliet juliet romeo lima foxtrot oscar tango charlie delta tango quebec sierra mike foxtrot echo india november golf sierra bravo papa mike lima mike. Marker S0P5.\n\n## Section 1\n\nquebec foxtrot romeo bravo quebec charlie india delta india charlie echo tango charlie oscar hotel mike november mike foxtrot kilo oscar echo tango papa golf delta november tango romeo november delta juliet india hotel mike romeo alpha golf quebec oscar sierra alpha alpha tango hotel india golf foxtrot juliet echo romeo golf india juliet sierra india oscar foxtrot romeo lima papa november delta golf sierra mike golf juliet delta alpha delta sierra alpha romeo juliet echo charlie quebec lima sierra juliet no",
+     "location": {
+      "kind": "text_span",
+      "page": null,
+      "char_start": 0,
+      "char_end": 4000
+     }
+    }
+   ],
+   "ocr": null,
+   "spreadsheet": null
+  },
+  "ocr_applied": false,
+  "units": 1,
+  "converted_pdf_url": null,
+  "transcript_url": null,
+  "transcript": null,
+  "disclosures": [
+   {
+    "code": "content_truncated",
+    "target": "document_content",
+    "unit": "characters",
+    "original_size": 1386146,
+    "retained_size": 65532
+   }
+  ]
+ },
+ "units": 1,
+ "created_at": "2026-12-09T23:31:27.195438Z",
+ "finished_at": "2026-12-09T23:31:29.593588Z",
+ "_note": "Recorded 2026-12-09 on a 1.39 MB Markdown file; markdown cut to 1,000 chars and the chunk to 4,000 here. Live: markdown 65,532 chars (preview), chunk 1,386,144 chars (full)."
+}
