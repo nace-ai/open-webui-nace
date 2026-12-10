@@ -326,3 +326,38 @@ def test_bad_key_stops_the_start_up(ndi: FakeNdi) -> None:
 )
 def test_original_name(header: str | None, content_type: str | None, expected: str) -> None:
     assert original_name(header, content_type) == expected
+
+
+def test_zero_retention_cancels_a_job_whose_result_is_already_lost(ndi: FakeNdi) -> None:
+    """Without the hold, a job past the create wait is billed when it finishes; cancel it."""
+    ndi.data_retention = "zero_retention"
+    running = {**recorded("scanned-pdf"), "status": "running", "result": None}
+    ndi.queue("parse", (202, {}, {**running, "result_state": "not_retained"}))
+    with make_client(ndi, workspace_id=NDI_WS_ID) as client:
+        response = put(client, "a.pdf", PDF)
+    assert response.status_code == 504
+    assert response.json()["error"]["code"] == "result_not_retained"
+    assert "cancelled it (uncharged)" in response.json()["error"]["message"]
+    # Cancelled at once: no read of the job, then the job and the upload are deleted.
+    assert "job" not in ndi.routes()
+    assert ndi.routes()[-2:] == ["job_delete", "workspace_file_delete"]
+
+
+@pytest.mark.parametrize(
+    ("retention", "extra"),
+    [
+        ("zero_retention", {}),  # the 24-hour hold keeps the result: no result_state yet
+        ("zero_retention", {"result_state": "not_retained", "result_download_url": "/r.json"}),
+        ("standard", {"result_state": "not_retained"}),
+    ],
+)
+def test_a_running_job_whose_result_is_kept_is_waited_for(
+    ndi: FakeNdi, retention: str, extra: dict
+) -> None:
+    ndi.data_retention = retention
+    running = {**recorded("scanned-pdf"), "status": "running", "result": None, **extra}
+    ndi.queue("parse", (202, {}, running))
+    with make_client(ndi, workspace_id=NDI_WS_ID) as client:
+        response = put(client, "a.pdf", PDF)
+    assert response.status_code == 200, response.text
+    assert "job" in ndi.routes()

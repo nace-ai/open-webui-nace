@@ -184,6 +184,30 @@ def check_account(ndi: _ndi.NdiClient, settings: Settings) -> Account:
     return result
 
 
+def abandon_lost_result(job: Any) -> None:
+    """Stop at a zero-retention job whose result is already lost, so it is cancelled free.
+
+    Without the 24-hour result hold, a job still running when the create wait ends
+    comes back with `result_state` `not_retained`: no later read can return its
+    result, yet NDI bills it once it finishes. Deleting it now cancels it uncharged.
+    A result delivered to customer storage (`result_download_url`) is not lost.
+
+    Raises:
+        ResultNotRetainedError: The job's result can no longer be collected.
+
+    """
+    if getattr(job, "result_state", None) != "not_retained":
+        return
+    if getattr(job, "result_download_url", None):
+        return
+    raise ResultNotRetainedError(
+        f"The NDI job {job.job_id} was still running after the 60-second create wait, and "
+        "a zero-retention account does not keep its result, so the adapter cancelled it "
+        "(uncharged). Turn on the 24-hour result hold (Settings > Data retention on "
+        "console.nace.ai)."
+    )
+
+
 def parse_document(
     ndi: _ndi.NdiClient,
     settings: Settings,
@@ -216,6 +240,7 @@ def parse_document(
                 idempotency_key=idempotency_key,
             ),
             timeout=timeout,
+            abandon=abandon_lost_result if account.zero_retention else None,
         ) as job,
     ):
         return to_entries(

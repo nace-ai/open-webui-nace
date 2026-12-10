@@ -140,7 +140,7 @@ The adapter deletes each upload and job before it answers. A deleted job stays r
 **Zero retention** works with two settings:
 
 - `NACE_WORKSPACE_ID` is required. A zero-retention account refuses uploads that name no workspace, so the adapter refuses to start without one. The upload is deleted from that workspace after each parse.
-- Turn on the 24-hour result hold (**Settings › Data retention** on console.nace.ai). Without it, a zero-retention result comes back only in the create response, which waits up to 60 seconds. A document that takes longer finishes without a kept result, is not charged, and the adapter answers `504` and says to turn on the hold.
+- Turn on the 24-hour result hold (**Settings › Data retention** on console.nace.ai). Without it, a zero-retention result comes back only in the create response, which waits up to 60 seconds. A document that takes longer can't be returned: the adapter cancels its job at once, so it is not charged, and answers `504` (`result_not_retained`) saying to turn on the hold. A job left to finish would be billed although nobody gets its result. Measured on 2026-12-09: a 400-slide deck took 92 s and came back `504`; in the [measured times](#size-limit-and-timeouts), every PDF (up to 1,000 digital or 150 scanned pages) and decks up to 100 slides finished inside the wait; the 300-slide deck (72 s) did not.
 
 The adapter logs one line per upload with the file's extension, size, outcome and time, and the ids of the Nace file and job it created and deleted. It never logs file names or text.
 
