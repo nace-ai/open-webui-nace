@@ -2,7 +2,7 @@
 # Put NACE_API_KEY and ADAPTER_API_KEY in a .env file next to this one.
 services:
   open-webui-nace:
-    image: ghcr.io/nace-ai/open-webui-nace:0.1.0
+    image: ghcr.io/nace-ai/open-webui-nace:0.2.0
     environment:
       NACE_API_KEY: ${NACE_API_KEY}
       ADAPTER_API_KEY: ${ADAPTER_API_KEY}
