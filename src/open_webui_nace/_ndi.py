@@ -297,6 +297,7 @@ class NdiClient:
         create: Callable[[nace_sdk.NaceClient, int | None, float], nace_sdk.DocumentJob],
         *,
         timeout: float,
+        abandon: Callable[[nace_sdk.DocumentJob], None] | None = None,
     ) -> Iterator[nace_sdk.DocumentJob]:
         """Run one document job to a terminal state and delete it, also on failure.
 
@@ -310,6 +311,9 @@ class NdiClient:
         `create` receives the SDK client, the `wait_seconds` its request asks the
         server to hold (`None` when the budget is shorter than the one-second minimum),
         and the per-call HTTP timeout.
+
+        `abandon`, when given, sees the created job if it is still running and may
+        raise to stop there; the clean-up then deletes (cancels) the job.
 
         Raises:
             ValueError: `timeout` is not positive.
@@ -327,6 +331,8 @@ class NdiClient:
         wait_seconds = min(CREATE_HOLD_CAP, int(timeout / 2)) or None
         job = self.call(lambda client: create(client, wait_seconds, timeout - (wait_seconds or 0)))
         try:
+            if abandon is not None and not job.is_terminal:
+                abandon(job)
             if not job.is_terminal:
                 job = self._poll(job, deadline=deadline, timeout=timeout)
             if time.monotonic() > deadline:

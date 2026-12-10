@@ -29,7 +29,22 @@ pytestmark = [
 ]
 
 
+def _zero_retention() -> bool:
+    with nace_sdk.NaceClient(api_key=KEY, base_url=BASE_URL) as nace:
+        return nace.account.retrieve().data_retention == "zero_retention"
+
+
+def test_zero_retention_account_refuses_to_start_without_a_workspace() -> None:
+    if not _zero_retention():
+        pytest.skip("standard account: standalone uploads are allowed")
+    settings = Settings(adapter_api_key=ADAPTER_KEY, nace_api_key=KEY, nace_base_url=BASE_URL)
+    with pytest.raises(Exception, match="NACE_WORKSPACE_ID"), TestClient(create_app(settings)):
+        pass
+
+
 def test_scanned_pdf_end_to_end_leaves_nothing_behind(caplog: pytest.LogCaptureFixture) -> None:
+    if _zero_retention():
+        pytest.skip("zero-retention account: uploads need NACE_WORKSPACE_ID (workspace test)")
     settings = Settings(adapter_api_key=ADAPTER_KEY, nace_api_key=KEY, nace_base_url=BASE_URL)
     caplog.set_level(logging.INFO, logger="open_webui_nace")
     with TestClient(create_app(settings)) as client:
