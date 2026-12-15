@@ -18,8 +18,8 @@ extraction engine of [Open WebUI](https://github.com/open-webui/open-webui).
 
 Open WebUI's **External** engine sends every upload to one HTTP endpoint. This adapter is that endpoint.
 
-- It parses each upload with NDI and answers with **one entry per page**, so a citation shows the page an answer
-  came from.
+- It parses each upload with NDI and answers with **one entry per page**, so a citation opens the file on the page
+  an answer came from (with [Preload files](#three-things-to-know) on).
 - NDI reads scanned and digital PDFs, Word, spreadsheets (including CSV and Parquet), presentations, images, HTML,
   email, Visio, Markdown and JSON.
 - Plain text and source code are not sent to NDI: the adapter returns them as they are, free.
@@ -59,7 +59,7 @@ EXTERNAL_DOCUMENT_LOADER_API_KEY=<the adapter key>
 ### Docker Compose
 
 [`examples/docker-compose.yml`](examples/docker-compose.yml) runs Open WebUI and the adapter together, already
-wired. Put `NACE_API_KEY` and `ADAPTER_API_KEY` in a `.env` file next to it, then:
+wired, with Preload files on. Put `NACE_API_KEY` and `ADAPTER_API_KEY` in a `.env` file next to it, then:
 
 ```sh
 docker compose -f examples/docker-compose.yml up -d
@@ -69,11 +69,12 @@ Open WebUI is then at http://localhost:3000.
 
 ### Check it
 
-Upload a PDF of a few pages in a chat and ask about something on its second page. The citation should name page 2.
-The adapter logs one line per upload (`process ext=pdf ... route=parse status=200 entries=N`); no line means Open
-WebUI did not call it.
+Upload a PDF of a few pages in a chat and ask about something on its second page. Click the citation next to the
+answer: the file opens on page 2. The citation's label shows the file name, not the page. The adapter logs one line
+per upload (`process ext=pdf ... route=parse status=200 entries=N`); no line means Open WebUI did not call it. If the
+file opens on page 1, check that Preload files is on.
 
-### Two things to know
+### Three things to know
 
 - **Save the key, or nothing happens.** Open WebUI sends uploads to the adapter only when **both** the URL and the
   API key are saved. If the engine is set to External but no key is saved, Open WebUI silently falls back to its
@@ -84,6 +85,15 @@ WebUI did not call it.
   The answer is still drawn from the parsed text. To get page citations for short files too, set
   `RAG_FULL_TEXT_THRESHOLD` to `0` (**Admin Settings › Documents**, or the environment variable). The Compose
   example does this.
+- **Turn on Preload files, or citations open on page 1.** In v0.14.0 a model reads uploaded files with Open WebUI's
+  built-in file tools (`query_chat_files`, `grep_chat_files`) unless its **Preload files** capability is on, and the
+  sources those tools return carry no page. With Preload files on, Open WebUI retrieves the pages before the model
+  answers, each source keeps its page, and the model keeps its other tools. Turn it on in **Admin Settings › Models ›
+  Model Defaults › Model Capabilities › Features** and click **Save**. The switch can look on before it has ever been
+  saved; if it does, switch it off and on again, then save. A model whose own capabilities were saved keeps its own
+  value. On a new instance, `DEFAULT_MODEL_METADATA='{"capabilities": {"file_context": true}}'` does the same; Open
+  WebUI reads it on the first start only. The Compose example sets it. Function Calling set to **Legacy** (**Model
+  Defaults › Model Parameters**) also gives page citations, but moves every tool to prompt-based calling.
 
 The adapter checks the Nace key at start-up (`GET /v1/account`) and exits if it is refused. `GET /health` repeats
 that check without parsing anything.
@@ -120,9 +130,9 @@ What happens to an upload:
    or a timeout.
 7. **Answer.** One entry per page, in order. Empty pages are dropped; a document with no text at all is `422`.
 
-Each entry's `metadata` holds `page` (0-based: Open WebUI shows `page + 1`), `page_label` (1-based, as text),
-`page_count`, `ndi_job_id` and `ndi_lane`. A truncated workbook's entries also carry `ndi_sheet`. Each entry ends
-with a newline, so pages stay apart when Open WebUI joins them in full-context mode.
+Each entry's `metadata` holds `page` (0-based: Open WebUI's viewer opens on `page + 1`), `page_label` (1-based, as
+text), `page_count`, `ndi_job_id` and `ndi_lane`. A truncated workbook's entries also carry `ndi_sheet`. Each entry
+ends with a newline, so pages stay apart when Open WebUI joins them in full-context mode.
 
 ### Which files get page citations
 
