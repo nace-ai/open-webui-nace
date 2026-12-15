@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
+
+No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.
 
 - Docs: in Open WebUI v0.14.0 a citation opens the file on its page only when the model's **Preload files**
   capability is on; otherwise the model searches files with Open WebUI's file tools, whose sources carry no page. The
