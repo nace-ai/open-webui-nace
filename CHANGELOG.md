@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Docs: in Open WebUI v0.14.0 a citation opens the file on its page only when the model's **Preload files**
+  capability is on; otherwise the model searches files with Open WebUI's file tools, whose sources carry no page. The
+  README says how to turn it on, and `examples/docker-compose.yml` sets it with `DEFAULT_MODEL_METADATA`. The adapter
+  is unchanged.
+
 ## 0.2.0
 
 The first public release.

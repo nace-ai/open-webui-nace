@@ -21,6 +21,10 @@ services:
       EXTERNAL_DOCUMENT_LOADER_API_KEY: ${ADAPTER_API_KEY}
       # Cite pages for short files too (default 50000 puts them in the prompt whole).
       RAG_FULL_TEXT_THRESHOLD: "0"
+      # Turn on Preload files for every model, so the sources keep their page and a citation opens the file on it.
+      # Without it, tool-calling models search files with Open WebUI's file tools, whose sources carry no page.
+      # Read on the first start only; later, change it in Admin Settings > Models > Model Defaults.
+      DEFAULT_MODEL_METADATA: '{"capabilities": {"file_context": true}}'
     volumes:
       - open-webui:/app/backend/data
     depends_on:
