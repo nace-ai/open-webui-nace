@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.2
+
+No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.
 
 - Docs: narrower reason for the Preload files step. Of Open WebUI's file tools, a `query_chat_files` citation keeps
   the page; a `view_file` citation has none and opens the file on page 1 (`utils/middleware.py`,
