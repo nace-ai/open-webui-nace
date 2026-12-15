@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Docs: narrower reason for the Preload files step. Of Open WebUI's file tools, a `query_chat_files` citation keeps
+  the page; a `view_file` citation has none and opens the file on page 1 (`utils/middleware.py`,
+  `get_citation_source_from_tool_result`, the same in v0.14.0 and `dev`). The 0.2.1 entry below said all their
+  sources carry no page. The advice is unchanged.
+
 ## 0.2.1
 
 No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.

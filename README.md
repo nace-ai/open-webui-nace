@@ -85,9 +85,9 @@ file opens on page 1, check that Preload files is on.
   The answer is still drawn from the parsed text. To get page citations for short files too, set
   `RAG_FULL_TEXT_THRESHOLD` to `0` (**Admin Settings › Documents**, or the environment variable). The Compose
   example does this.
-- **Turn on Preload files, or citations open on page 1.** In v0.14.0 a model reads uploaded files with Open WebUI's
-  built-in file tools (`query_chat_files`, `grep_chat_files`) unless its **Preload files** capability is on, and the
-  sources those tools return carry no page. With Preload files on, Open WebUI retrieves the pages before the model
+- **Turn on Preload files, or a citation can open on page 1.** In v0.14.0 a model reads uploaded files with Open
+  WebUI's built-in file tools unless its **Preload files** capability is on. A citation from `query_chat_files` keeps
+  the page, but one from `view_file` has none and opens the file on page 1. With Preload files on, Open WebUI retrieves the pages before the model
   answers, each source keeps its page, and the model keeps its other tools. Turn it on in **Admin Settings › Models ›
   Model Defaults › Model Capabilities › Features** and click **Save**. The switch can look on before it has ever been
   saved; if it does, switch it off and on again, then save. A model whose own capabilities were saved keeps its own
