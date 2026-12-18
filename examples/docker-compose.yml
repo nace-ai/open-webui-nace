@@ -22,7 +22,7 @@ services:
       # Cite pages for short files too (default 50000 puts them in the prompt whole).
       RAG_FULL_TEXT_THRESHOLD: "0"
       # Turn on Preload files for every model, so the sources keep their page and a citation opens the file on it.
-      # Without it, tool-calling models read files with Open WebUI's file tools; a view_file citation carries no page.
+      # Without it, tool-calling models read files with Open WebUI's file tools, whose citations carry no page by default.
       # Read on the first start only; later, change it in Admin Settings > Models > Model Defaults.
       DEFAULT_MODEL_METADATA: '{"capabilities": {"file_context": true}}'
     volumes:
