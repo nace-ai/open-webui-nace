@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
+
+No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.
 
 - Docs: corrects the 0.2.2 entry. A `query_chat_files` citation keeps the page only when `page` is listed in Open
   WebUI's `RETRIEVAL_SOURCE_METADATA_KEYS`, which is empty by default: its chunks go through `filter_source_metadata`
