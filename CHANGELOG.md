@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Docs: corrects the 0.2.2 entry. A `query_chat_files` citation keeps the page only when `page` is listed in Open
+  WebUI's `RETRIEVAL_SOURCE_METADATA_KEYS`, which is empty by default: its chunks go through `filter_source_metadata`
+  (`tools/builtin.py`, the same in v0.14.0 and v0.14.1). So by default neither file tool's citation has a page, as
+  0.2.1 said. The advice to turn on Preload files is unchanged.
+
 ## 0.2.2
 
 No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.
