@@ -31,6 +31,16 @@ Tested with **Open WebUI v0.14.0**. The external-engine contract can change betw
 [Limits and timing](#size-limit-and-timeouts) · [Cost](#cost) · [Data retention](#data-retention) ·
 [Develop](#develop)
 
+## Use it for
+
+- [Convert scanned PDFs to Markdown with OCR, keeping dense tables as Markdown tables and every block's page](https://console.nace.ai/docs/tasks/scanned-pdf-to-markdown),
+  so Open WebUI can answer from scans and cite the page
+
+The same Nace API key also works outside Open WebUI:
+
+- [Extract invoice fields (vendor, dates, totals, line items) from PDFs into JSON, with the page and region each value came from](https://console.nace.ai/docs/tasks/extract-invoice-data)
+- [Give Claude Code, Cursor or Codex an MCP server that parses PDFs to Markdown and extracts structured data into a JSON Schema](https://console.nace.ai/docs/tasks/mcp-server-pdf-parsing)
+
 ## Quickstart
 
 You need a Nace API key from [console.nace.ai](https://console.nace.ai) and an adapter key: a long random string
