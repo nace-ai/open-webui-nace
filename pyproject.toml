@@ -1,13 +1,13 @@
 [project]
 name = "open-webui-nace"
 dynamic = ["version"]
-description = "Open WebUI external document loader that parses uploads with Nace Document Intelligence (NDI)"
+description = "Open WebUI document extraction engine: scanned PDFs, Office files and spreadsheets to Markdown with OCR, tables and page citations"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Nace AI", email = "hello@nace.ai" }]
 requires-python = ">=3.11"
-keywords = ["open-webui", "document-loader", "ocr", "rag", "nace", "ndi"]
+keywords = ["open-webui", "document-extraction", "document-loader", "pdf-to-markdown", "ocr", "scanned-pdf", "table-extraction", "rag", "citations", "nace", "ndi"]
 dependencies = [
     "nace-sdk>=0.11.2,<1.0.0",
     "fastapi>=0.115,<1.0",

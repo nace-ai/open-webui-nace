@@ -7,7 +7,7 @@ RUN uv sync --frozen --no-dev --no-editable
 
 FROM python:3.12-slim
 LABEL org.opencontainers.image.source="https://github.com/nace-ai/open-webui-nace" \
-      org.opencontainers.image.description="Open WebUI external document loader backed by Nace Document Intelligence" \
+      org.opencontainers.image.description="Open WebUI document extraction engine: scanned PDFs, Office files and spreadsheets to Markdown with OCR, tables and page citations" \
       org.opencontainers.image.licenses="MIT"
 RUN useradd --create-home --uid 10001 adapter
 COPY --from=build /app/.venv /app/.venv
