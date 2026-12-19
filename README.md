@@ -53,7 +53,7 @@ and never goes into Open WebUI.
 docker run -d --name open-webui-nace -p 8000:8000 \
   -e NACE_API_KEY=nace_sk_... \
   -e ADAPTER_API_KEY=<the adapter key> \
-  ghcr.io/nace-ai/open-webui-nace:0.2.3
+  ghcr.io/nace-ai/open-webui-nace:0.2.4
 ```
 
 Then point Open WebUI at it. In **Admin Settings › Documents**, set **Content Extraction Engine** to **External**,

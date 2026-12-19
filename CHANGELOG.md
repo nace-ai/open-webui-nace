@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.4
+
+No change to the adapter's behavior; the version moves so the image carries the new description (CON-625).
+
+- The image's `org.opencontainers.image.description` label and the package description lead with the task: an Open
+  WebUI document extraction engine that turns scanned PDFs, Office files and spreadsheets into Markdown with OCR,
+  tables and page citations.
+
 ## 0.2.3
 
 No change to the adapter's behavior; the version moves so the image matches the docs that ship with it.
